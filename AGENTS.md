@@ -16,19 +16,20 @@ This repository is a Python-based procedural `.mcfunction` particle animation co
    - `vibration`: `arrival_in_ticks` must be `>= 1`.
    - `effect`, `instant_effect`, `dragon_breath`: use `particles.spell` for 1.21.9+/26.3 `color` and `power` options.
 5. **Respect performance budgets:** Keep peak particles per tick `<= 500` per cast. Use `g.jitter(..., seed=...)` instead of `random` for deterministic builds.
-6. **Always validate before finishing:** Run `python3 build.py --out <datapack> --init-pack --inspect --json` and verify `"ok": true` and zero `"problems"`. For dry-run checks, pass `--check`.
+6. **Respect the target mode.** When the target is an existing datapack, build into its root with `--out` but **never** pass `--clean` or `--init-pack`; use the pack's existing namespace and an unused base path. Existing functions, `pack.mcmeta`, and load/tick tags must stay untouched.
+7. **Always validate before finishing:** Run `python3 build.py --out <datapack> --inspect --json` and verify `"ok": true` and zero `"problems"`. For dry-run checks, pass `--check`.
 
 ## Standard Commands
 
 ```bash
+# Add one effect to an existing datapack (normal case; no init, no clean)
+python3 build.py --out <existing_datapack> --only <cast_name> --inspect --json
+
 # Dry-run validation + JSON manifest (preferred for agent self-checks)
-python3 build.py --out ./datapack --check --inspect --json
+python3 build.py --out <existing_datapack> --only <cast_name> --check --inspect --json
 
-# Full build + 26.3 pack.mcmeta (121.0) + interactive 3D HTML preview
+# Create a new datapack (only when there is no target pack)
 python3 build.py --out ./datapack --init-pack --clean --inspect --preview preview.html
-
-# Build a single cast
-python3 build.py --out ./datapack --only <cast_name> --inspect --json
 
 # Run built-in test suite
 python3 tests/test_all.py
