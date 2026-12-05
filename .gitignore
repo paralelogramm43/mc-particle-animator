@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+out/
+out_datapack/
+preview*.html
+preview*.json
+.DS_Store
+Thumbs.db
