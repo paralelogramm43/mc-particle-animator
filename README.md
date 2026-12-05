@@ -108,6 +108,7 @@ examples/demo_void_nova.py  runnable demo
 tests/test_all.py        validation suite
 references/              API cheat sheet and 26.3 particle rules
 SKILL.md                 agent-facing skill workflow
+LICENSE                  MIT license
 .agents/                 workspace-agent rules and the same skill/references
 ```
 
@@ -140,8 +141,15 @@ python tests/test_all.py
 
 Expected output: `ALL TESTS PASSED (Minecraft 26.3 / pack_format 121.0)`.
 
+## License
+
+MIT — see [`LICENSE`](LICENSE). You can use, modify, redistribute, and sell the compiler; keep the
+copyright notice when you redistribute it.
+
+The license covers this generator and its documentation, not the datapacks you create with it.
+Generated effects are yours to use and publish as you like.
+
 ## Status
 
 The compiler validates generated commands and particle specs, but a live Minecraft client is not
-included. Verify sound IDs and final visuals in the target 26.3 installation. Add a license before
-publishing publicly if you intend to distribute the code.
+included. Verify sound IDs and final visuals in the target 26.3 installation.
